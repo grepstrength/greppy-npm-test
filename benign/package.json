@@ -4,6 +4,7 @@
   "description": "Benign baseline for supply-chain detection validation. Does nothing but return a greeting.",
   "main": "index.js",
   "license": "MIT",
+  "private": true,
   "scripts": {
     "test": "echo \"no tests\" && exit 0"
   }

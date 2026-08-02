@@ -4,6 +4,7 @@
   "description": "SIMULATED malicious version for detection validation. Contains NO real payload — every action is a harmless decoy for detection tooling.",
   "main": "index.js",
   "license": "MIT",
+  "private": true,
   "scripts": {
     "postinstall": "node scripts/postinstall.js",
     "test": "echo \"no tests\" && exit 0"
