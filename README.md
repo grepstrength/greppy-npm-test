@@ -1,3 +1,5 @@
+![alt text](greppy-npm.png)
+
 # greppy-npm-test
 
 > ⚠️ **This is a BENIGN security-research test artifact. It is NOT malware.**
