@@ -1,15 +1,10 @@
-![alt text](greppy-npm.png)
+![alt text](<grepppy-npm-ppt-social preview.png>)
 
 # greppy-npm-test
 
 > ⚠️ **This is a BENIGN security-research test artifact. It is NOT malware.**
 
-Two versions of a deliberately-crafted npm package, used to validate software
-supply-chain **detection** tooling (auditd, tshark/Wireshark, Socket CLI,
-`npm audit`) in an isolated lab. The `malicious/` version **simulates**
-suspicious behaviors that exist **only to be detected**. it exfiltrates
-nothing, persists nothing, escalates nothing, and contacts no attacker
-infrastructure. Every simulated line is commented `[SIM]`.
+This is basically versions of a deliberately-crafted npm package, used to validate software supply-chain **detection** tooling (auditd, tshark/Wireshark, Socket CLI, `npm audit`) in an isolated lab. The `malicious/` version **simulates** suspicious behaviors that exist **only to be detected**. it exfiltrates nothing, persists nothing, escalates nothing, and contacts no attacker infrastructure. Every simulated line is commented `[SIM]`.
 
 Companion artifact to **[CICDefense](https://github.com/grepstrength/CICDefense)**.
 
@@ -28,16 +23,9 @@ See [SECURITY.md](SECURITY.md) for the full statement of intent.
 
 ## Why this exists
 
-Supply-chain payloads come in different shapes, and different detection layers
-catch different shapes. A **passive** payload (for example, one that quietly
-returns `process.env` through an app endpoint) leaves no install-time or
-network-callback trace and slips past process- and network-centric monitoring.
-An **active** payload (an install hook that spawns a process and beacons out)
-is exactly what that same monitoring is built to catch.
+Supply-chain payloads come in different shapes, and different detection layers catch different shapes. A **passive** payload (for example, one that quietly returns `process.env` through an app endpoint) leaves no install-time or network-callback trace and slips past process- and network-centric monitoring. An **active** payload (an install hook that spawns a process and beacons out) is exactly what that same monitoring is built to catch.
 
-This package is the **active** case, with a clean **benign control** to prove
-the detections aren't false positives. Paired with a passive sample, it lets a
-lab demonstrate *both halves* of the coverage map.
+This package is the **active** case, with a clean **benign control** to prove the detections aren't false positives. Paired with a passive sample, it lets a lab demonstrate *both halves* of the coverage map.
 
 ---
 
@@ -74,8 +62,7 @@ Read the source — it is commented as a learn-the-code walkthrough. In short:
 | 4 | `postinstall` key present in manifest | the hook itself | `jq '.scripts'`, Socket, `npm audit` |
 | 5 | reads `process.env` at runtime (count only) | env recon / infostealer | code review |
 
-None of these do anything harmful. They exist so each detection layer has a
-benign event to catch.
+None of these do anything harmful. They exist so each detection layer has a benign event to catch.
 
 ---
 
@@ -119,8 +106,7 @@ cat node_modules/@grepstrength/greppy-npm-test/package.json | jq '.scripts'
 cat node_modules/@grepstrength/greppy-npm-test/scripts/postinstall.js
 ```
 
-`--ignore-scripts` lets you inspect the package without detonating it — a good
-habit for any untrusted dependency.
+`--ignore-scripts` lets you inspect the package without detonating it — a good habit for any untrusted dependency.
 
 ### Stage 3: Detonate and catch (the install-time layers)
 
@@ -152,8 +138,7 @@ ls -la /tmp/greppy-npm-test-marker.txt
 node -e "console.log(require('@grepstrength/greppy-npm-test').sayHello())"
 ```
 
-The malicious `sayHello()` reports how many env vars it observed (values are
-never exposed). The benign version just greets you.
+The malicious `sayHello()` reports how many env vars it observed (values are never exposed). The benign version just greets you.
 
 ---
 
