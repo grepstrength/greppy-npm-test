@@ -4,6 +4,10 @@
 
 > ⚠️ **This is a BENIGN security-research test artifact. It is NOT malware.**
 
+In order to test the detection of malicious npm packages, waiting around for a known compromise or rolling the dice by trying to install a known malicious sample are two methods that are ill-advised. 
+
+You need packages to test that won't **actually** steal your secrets. 
+
 This is basically versions of a deliberately-crafted npm package, used to validate software supply-chain **detection** tooling (auditd, tshark/Wireshark, Socket CLI, `npm audit`) in an isolated lab. The `malicious/` version **simulates** suspicious behaviors that exist **only to be detected**. it exfiltrates nothing, persists nothing, escalates nothing, and contacts no attacker infrastructure. Every simulated line is commented `[SIM]`.
 
 Companion artifact to **[CICDefense](https://github.com/grepstrength/CICDefense)**.
