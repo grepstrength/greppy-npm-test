@@ -1,0 +1,11 @@
+{
+  "name": "@grepstrength/greppy-npm-test",
+  "version": "2.0.0",
+  "description": "SIMULATED malicious version for detection validation. Contains NO real payload — every action is a harmless decoy for detection tooling.",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "test": "echo \"no tests\" && exit 0"
+  }
+}

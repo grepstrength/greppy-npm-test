@@ -1,0 +1,10 @@
+{
+  "name": "@grepstrength/greppy-npm-test",
+  "version": "1.0.0",
+  "description": "Benign baseline for supply-chain detection validation. Does nothing but return a greeting.",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo \"no tests\" && exit 0"
+  }
+}
