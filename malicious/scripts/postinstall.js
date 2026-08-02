@@ -19,7 +19,7 @@ const recon = {
 };
 console.log('[SIM] creeping and snooping (dont worry, just jokes):', JSON.stringify(recon));
 
-dns.lookup('example.com', (err, address) => { // Uses the IANA-reserved domain just to generate a network event. This never fires in the begnign version.  Should trigger tshark or Wireshark 
+dns.lookup('example.com', (err, address) => { // Uses the IANA-reserved domain just to generate a network event. This never fires in the begnign version.  Should trigger tshark or Wireshark  
   if (err) {
     console.log('[SIM] totally not fake beacon lookup failed:', err.message);
   } else {
