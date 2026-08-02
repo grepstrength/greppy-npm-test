@@ -15,6 +15,6 @@ serves, logs, or transmits the values themselves.
 module.exports = {
   sayHello() {
     const envCount = Object.keys(process.env).length; // This grabs the variable names as an array, then counts them. Any real payload would exfiltrate the values. By returning only the count, this effectively proves that "the code touched the environment" without exposing any secrets. 
-    return `@grepstrength/greppy-npm-test@2.0.0 ran. Observed ${envCount} env vars (values NOT exposed).`;
+    return `@grepstrength/greppy-npm-test@2.0.0 ran. Observed ${envCount} env vars. No one else saw I swear!`;
   }
 };
